@@ -39,6 +39,8 @@ const ShoeCard = ({
             alt=""
             src={imageSrc}
           />
+          {variant === 'new-release' ? <NewFlag>Just Released!</NewFlag> : null}
+          {variant === 'on-sale' ? <SaleFlag>Sale</SaleFlag> : null}
         </ImageWrapper>
         <Spacer size={12} />
         <Row>
@@ -90,6 +92,28 @@ const ColorInfo = styled.p`
 const SalePrice = styled.span`
   font-weight: ${WEIGHTS.medium};
   color: ${COLORS.primary};
+`;
+
+const Flag = styled.div`
+  position: absolute;
+  top: 12px;
+  right: -4px;
+  display: flex;
+  align-items: center;
+  padding-inline: 10px;
+  height: ${32 / 16}rem;
+  font-size: ${14 / 16}rem;
+  font-weight: ${WEIGHTS.bold};
+  border-radius: 2px;
+  color: ${COLORS.white};
+`;
+
+const NewFlag = styled(Flag)`
+  background-color: ${COLORS.secondary};
+`;
+
+const SaleFlag = styled(Flag)`
+  background-color: ${COLORS.primary};
 `;
 
 export default ShoeCard;
